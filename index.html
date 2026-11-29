@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habr Weekly Digest — 2026-11-29</title>
+<meta name="theme-color" content="#f5f0e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style data-reading-theme="v1">
+/* Книжная тема дайджестов v1. Описание и примеры: reading-theme.md. Вставляет apply-reading-theme.py. */
+:root{
+  --bg:#f5f0e8; --card:#fffdf9; --ink:#2b2826; --muted:#6b655f; --faint:#9a938b;
+  --line:#e8dfd2; --accent:#b0603d; --accent-soft:#f7e4d7; --sage:#4d6a50; --sage-soft:#e3ede2;
+  --lav-soft:#ebe7f5; --sky-soft:#e2ecf3; --code:#f1eae0;
+  --r:22px; --gap:12px;
+  --sans:"Golos Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--sans);overflow-wrap:break-word}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{max-width:100%;height:auto}
+b,strong{font-weight:600}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);margin:0;letter-spacing:-.01em}
+h1{font-size:44px;line-height:1.1;font-weight:700;margin:6px 0 16px}
+h2{font-size:30px;line-height:1.15;font-weight:700}
+h3{font-size:24px;line-height:1.25;font-weight:700}
+h3 a{color:inherit}
+h4{font-size:18px;line-height:1.3;font-weight:600}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 7px}
+li::marker{color:var(--accent)}
+code,.k{font-family:var(--mono);font-size:.86em;background:var(--code);color:#5b4636;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+pre{background:var(--code);border-radius:12px;padding:12px 14px;overflow:auto;font-size:14px}
+pre code{background:none;padding:0}
+.accent,.em{color:var(--accent)}
+.hidden{display:none!important}
+[hidden]{display:none!important}
+#progress,.dot,.lk,.shot .zoom:not(button),.rv-hide{display:none!important}
+.rv{opacity:1!important;transform:none!important}
+
+/* Layout */
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+main{display:block}
+section{margin:0 auto}
+footer{text-align:center;color:var(--faint);font-size:14px;padding:48px 20px 64px}
+
+/* Navigation: one line, scrolls sideways on phones */
+nav{position:sticky;top:0;z-index:40;background:rgba(245,240,232,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:780px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap;color:var(--muted);font-size:15px;padding:6px 12px;border-radius:999px}
+.nav-links a:hover{text-decoration:none;color:var(--ink)}
+.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
+.nav-links small{color:var(--faint);margin-left:3px}
+
+/* Hero */
+.hero{padding-top:44px;padding-bottom:8px}
+header.hero:not(.wrap){max-width:none;padding-left:0;padding-right:0}
+.eyebrow{display:inline-block;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 4px}
+.sub,.hero>.lead,.hero .wrap>.lead{font-size:19px;line-height:1.55;color:var(--muted);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{background:var(--card);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--muted)}
+.chip b{color:var(--ink)}
+
+/* Blocks: white rounded panels on pastel background */
+.talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.radar-wrap,.filtered{background:var(--card);border-radius:var(--r);padding:28px 32px;margin:0 0 var(--gap)}
+.talk .lab,.box h2{font-size:15px;font-weight:600;color:var(--accent);margin:0 0 8px;letter-spacing:0}
+.talk p:last-child,.box>*:last-child{margin-bottom:0}
+
+/* Section heads */
+.shead{display:flex;align-items:center;gap:12px;margin:56px 0 18px}
+.shead .num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:16px}
+.shead .count{color:var(--faint);font-size:16px;font-weight:600}
+section>.lead,.wrap>.lead,.topic-intro .lead{color:var(--muted);font-size:17px;margin:-6px 0 18px}
+.topic-intro{margin:0}
+.grid,.tricks,.items,.watch{display:block}
+
+/* Card anatomy */
+.trick-head,.item-head,.card-top{display:block;margin:0 0 6px}
+.tnum{display:block;color:var(--faint);font-size:14px;font-weight:600;letter-spacing:.04em;margin:0 0 4px}
+.card-top{color:var(--faint);font-size:14px}
+.card-top span{margin-right:8px}
+.who,.byline,.card .meta,.date,.srcline{color:var(--muted);font-size:14.5px}
+.who,.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 0 18px}
+.byline span{color:var(--faint)}
+.au{font-weight:600}
+.src-tag,.rt,.lbl{color:var(--faint)}
+.cat,.tag{display:inline-block;background:var(--lav-soft);color:#5a5470;border-radius:999px;padding:1px 10px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.card .meta{background:none;padding:0;border-radius:0;margin:8px 0 6px}
+.orig{color:var(--faint);font-size:14.5px;font-style:italic;margin-bottom:12px}
+.lead-in,.gist,.copy p,.about p{font-size:17.5px}
+.problem{font-weight:400}
+.lab,.try-lab,.point-label,.flow-label,.apply-panel h4,.why b,.risk b,.gap b{display:block;font-size:15px;font-weight:600;color:var(--accent);margin:0 0 6px;letter-spacing:0;text-transform:none}
+.why b,.risk b,.gap b{display:inline;margin:0}
+.about,.key{margin:0 0 16px}
+.try,.apply-panel{background:var(--accent-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.try ul,.apply-panel ol{margin-bottom:0}
+.measure{color:var(--muted)}
+.key-point{display:block;background:var(--sage-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.key-point .point-label{color:var(--sage)}
+.key-point strong{display:block;font-size:18px;line-height:1.4;margin:0 0 6px}
+.key-point p{margin:0;color:var(--ink)}
+.flow-block{margin:18px 0}
+.flow-label span{color:var(--faint);font-weight:400}
+.mini-flow{list-style:none;padding:0;counter-reset:none}
+.mini-flow li{display:flex;gap:12px;align-items:baseline}
+.flow-index{color:var(--accent);font-weight:700;font-size:14px;min-width:22px}
+.apply-caption{color:var(--muted)}
+.why,.risk,.gap{margin:14px 0}
+.risk,.gap{color:var(--muted)}
+.srcline{margin-top:10px}
+details{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";}
+details[open] summary::before{content:"− ";}
+details[open] summary{margin-bottom:10px}
+summary span{display:none}
+dl{margin:0}
+dt{font-weight:600;color:var(--accent);font-size:15px;margin-top:10px}
+dd{margin:2px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px}
+.links a{font-weight:600}
+.links svg,.src svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-1px;margin-right:4px}
+
+/* Figures */
+figure{margin:20px 0;max-width:100%}
+.shot{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;margin-inline:auto}
+.shot img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto}
+.shot .badge{position:absolute;top:8px;left:8px;background:rgba(255,253,249,.92);color:var(--muted);font-size:12px;padding:2px 9px;border-radius:999px}
+button.zoom{all:unset;display:block;width:100%;cursor:zoom-in}
+button.zoom span{display:none}
+figcaption{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:8px}
+figcaption b{color:var(--ink)}
+.figbar{color:var(--muted);font-size:14px}
+
+/* Watch / radar / plan / meta */
+.watch-item h4{margin:0 0 4px}
+.watch-item .who{margin:4px 0 10px}
+.watch-item p:last-of-type{margin-bottom:8px}
+.watch-item .src{font-weight:600}
+.radar{margin:0;padding-left:20px}
+.radar li{margin-bottom:12px}
+.radar a{text-decoration:none!important}
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 18px;cursor:pointer;user-select:none}
+.check .box{width:22px;height:22px;flex:0 0 auto;border:2px solid var(--faint);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-top:2px;background:none;padding:0}
+.check .box svg{width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.check.done .box{background:var(--sage);border-color:var(--sage)}
+.check.done .box svg{opacity:1}
+.check.done .txt{color:var(--faint);text-decoration:line-through}
+.check .txt{flex:1}
+.check .when{color:var(--muted);font-size:13px;background:var(--sky-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.review-box label{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;cursor:pointer}
+.review-box label:last-child{margin-bottom:0}
+.review-box input[type=checkbox]{width:20px;height:20px;margin-top:4px;accent-color:var(--sage);flex:0 0 auto}
+.meta{font-size:14.5px;color:var(--muted)}
+.meta>div{margin-bottom:4px}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.funnel{color:var(--muted)}
+.filtered{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14.5px;color:var(--muted)}
+.plan{background:var(--card);border-radius:var(--r);padding:24px 28px 24px 48px}
+.top5{padding-left:22px;margin:0}
+.top5 li span{display:block;color:var(--muted);font-size:15px}
+.toc{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc b{color:var(--faint);font-weight:600}
+
+/* Search and filters */
+.toolbar,.tools-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.search-label{display:block;width:100%}
+.search-label span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type=search],.search{width:100%;flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+.flt,.reset{font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:7px 14px;background:var(--bg);color:var(--muted);cursor:pointer}
+.box .flt{background:var(--bg)}
+.flt.on{background:var(--accent);color:#fff}
+.reset{background:none;color:var(--accent);font-weight:600}
+.result,.found,.empty{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+
+/* Desktop sidebar (AI Engineering list) */
+.side{display:none}
+@media (min-width:1320px){
+  .side{display:block;position:fixed;left:24px;top:84px;width:250px;max-height:calc(100vh - 110px);overflow:auto;font-size:13.5px;line-height:1.4;scrollbar-width:thin}
+  .side ol{padding-left:22px;margin:0}
+  .side li{margin-bottom:8px}
+  .side a{color:var(--muted)}
+}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(43,40,38,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px 16px 32px;overflow:auto;cursor:zoom-out}
+#lb.on,#lb.open{display:flex}
+#lb img{max-width:94vw;max-height:78vh;border-radius:12px;background:#fff}
+#lbbox,.lbinner{max-width:94vw;background:#fff;border-radius:12px;overflow:auto;max-height:calc(100vh - 140px)}
+#lbbox img,.lbinner img{display:block;width:100%;height:auto;max-width:100%;max-height:none;border-radius:0}
+#lb .lbcap{color:#f5f0e8;font-size:14.5px;line-height:1.5;margin-top:14px;max-width:760px;text-align:center}
+#lb .lbbtn,#lb .lbsrc{margin-top:12px;display:inline-flex;gap:8px;align-items:center;background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px}
+#lb .lbbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#lb .close{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:26px;line-height:44px;text-align:center;cursor:pointer;padding:0}
+
+/* Phones */
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  h1{font-size:31px}
+  h2{font-size:25px}
+  h3{font-size:21px}
+  .sub,.hero>.lead,.hero .wrap>.lead{font-size:17px}
+  .talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.filtered{padding:20px 18px;border-radius:18px}
+  .try,.apply-panel,.key-point{padding:14px 16px;margin-left:-4px;margin-right:-4px}
+  .lead-in,.gist,.copy p,.about p{font-size:17px}
+  .shead{margin-top:40px}
+  .plan{padding:20px 18px 20px 38px}
+  .nav-in{padding:8px 12px;gap:10px}
+  .brand{font-size:14px}
+  .check{padding:12px 14px}
+  .check{flex-wrap:wrap}
+  .check .when{margin-left:34px}
+  figure{margin:16px -6px}
+  article .about,article .key{padding:0!important;background:none!important;border:0!important}
+}
+</style>
+
+<style data-visual-html-responsive="v1">
+:root {
+  --page-gutter: 22px;
+  --gutter: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: visible !important;
+}
+
+.wrap,
+.nav-in,
+footer,
+[data-mobile-container] {
+  width: 100% !important;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter) !important;
+}
+
+section {
+  scroll-margin-top: 70px;
+}
+
+.grid > *,
+.hero-grid > *,
+.split > *,
+.quotes > *,
+.checks > *,
+.facts > *,
+.tools > *,
+.debate > *,
+.nav-links,
+.navlinks,
+.shead > *,
+.sec-head > *,
+.tl-item,
+.timeline > *,
+[data-mobile-stack] > * {
+  min-width: 0;
+}
+
+img,
+video,
+audio,
+canvas,
+iframe,
+figure {
+  max-width: 100% !important;
+}
+
+img,
+video,
+canvas {
+  height: auto;
+}
+
+video,
+audio,
+iframe {
+  display: block;
+  width: 100% !important;
+}
+
+iframe {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+svg {
+  max-width: 100%;
+}
+
+pre,
+table,
+.tbl,
+[data-mobile-scroll] {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+table,
+.tbl {
+  display: block;
+}
+
+[data-mobile-scroll] > svg {
+  width: 640px !important;
+  min-width: 640px !important;
+  max-width: none !important;
+  height: auto;
+}
+
+.k,
+.srcline,
+.srcline code,
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.tc,
+.t,
+.timecode,
+.trick-head h3,
+.item-head h3,
+.check .txt,
+.talk p,
+.trick p,
+.trick li,
+.item p,
+.item li,
+.card p,
+.card li,
+.quote .q,
+.quote .ru,
+blockquote .ru,
+.tl-item p,
+.timeline p,
+.deb li,
+.callout,
+.fact .d,
+.tool .desc,
+[data-mobile-copy],
+[data-mobile-copy] p,
+[data-mobile-copy] li,
+[data-mobile-copy] dd,
+[data-mobile-wrap],
+code:not(pre code),
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.links .src {
+  max-width: 100%;
+}
+
+.src,
+.links .src {
+  white-space: normal !important;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 18px;
+    --gutter: 18px;
+    --radius: 14px;
+  }
+
+  .nav-in,
+  nav .wrap {
+    min-height: 60px;
+    height: auto !important;
+    gap: 8px !important;
+    padding-block: 8px !important;
+  }
+
+  .brand,
+  .navbrand {
+    display: none !important;
+  }
+
+  .nav-links,
+  .navlinks {
+    width: 100%;
+    margin-left: 0 !important;
+    padding-bottom: 2px;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .nav-links::-webkit-scrollbar,
+  .navlinks::-webkit-scrollbar {
+    display: block;
+    height: 2px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  [data-seek] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  a[data-seek],
+  button[data-seek],
+  span[data-seek] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links a,
+  .navlinks a {
+    flex: 0 0 auto;
+    padding: 9px 8px !important;
+  }
+
+  section {
+    padding-block: 52px 36px !important;
+    scroll-margin-top: 56px !important;
+  }
+
+  header.hero,
+  .hero {
+    padding-block: 24px 24px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 36px) !important;
+    line-height: 1.1;
+    margin-top: 18px;
+  }
+
+  .g2,
+  .g3,
+  .g4,
+  .grid:not(.g2):not(.g3):not(.g4),
+  .hero-grid,
+  .split,
+  .quotes,
+  .checks,
+  .facts,
+  .tools,
+  .debate,
+  [data-mobile-stack="grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-mobile-stack="flex"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]):has(> svg[viewBox]) {
+    max-width: 100%;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]) {
+    width: 640px !important;
+    min-width: 640px !important;
+    max-width: none !important;
+    height: auto;
+  }
+
+  .talk,
+  .trick,
+  .item,
+  .card,
+  .quote,
+  .fact,
+  .check:not(ul),
+  .check > li,
+  .deb,
+  .thesis,
+  .thesis-card,
+  blockquote,
+  .callout,
+  [data-mobile-card] {
+    padding: 20px 18px !important;
+  }
+
+  blockquote {
+    margin-inline: 0 !important;
+  }
+
+  .trick-head,
+  .item-head,
+  .shead,
+  .sec-head,
+  .code .bar,
+  .tl-head,
+  blockquote footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .shead,
+  .sec-head {
+    align-items: flex-start;
+    margin-bottom: 20px !important;
+  }
+
+  .shead h2,
+  .sec-head h2 {
+    font-size: 24px !important;
+  }
+
+  .shead .src,
+  .sec-head .src {
+    margin-left: 0 !important;
+  }
+
+  .trick-head .tnum,
+  .item-head .tnum {
+    min-width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .trick-head h3,
+  .item-head h3 {
+    padding-top: 4px;
+    font-size: 20px;
+  }
+
+  .who {
+    padding-left: 0;
+  }
+
+  .about,
+  .key,
+  .try,
+  .risk {
+    padding: 15px 16px;
+  }
+
+  .hero .sub,
+  .hero .lede,
+  .hero .lead,
+  .lead,
+  .lede,
+  .sec-sub,
+  .talk p,
+  .trick p,
+  .trick li,
+  .item p,
+  .item li,
+  .card p,
+  .card li,
+  .quote .q,
+  .quote .ru,
+  blockquote .ru,
+  .tl-item p,
+  .timeline p,
+  .check .txt,
+  .check > li,
+  .deb li,
+  .callout,
+  .fact .d,
+  .tool .desc,
+  .watch-item p,
+  [data-mobile-copy],
+  [data-mobile-copy] p,
+  [data-mobile-copy] li,
+  [data-mobile-copy] dd {
+    font-size: 16px !important;
+  }
+
+  .fact {
+    align-items: flex-start;
+  }
+
+  .fact .v {
+    min-width: 0 !important;
+  }
+
+  .tl {
+    padding-left: 24px;
+  }
+
+  .tl-thumbs .shot {
+    width: 100% !important;
+  }
+
+  .links {
+    align-items: stretch;
+  }
+
+  .links .src {
+    min-height: 44px;
+    padding: 9px 11px;
+  }
+
+  .check:not(ul) {
+    flex-wrap: wrap;
+  }
+
+  .check .txt {
+    flex: 1 1 220px;
+  }
+
+  #lb,
+  .lightbox {
+    padding: 16px !important;
+  }
+
+  footer {
+    padding-block: 36px 60px !important;
+  }
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="dot"></span>Habr Weekly · AI</div>
+    <div class="nav-links">
+      <a href="#talk">О&nbsp;чём&nbsp;пишут</a>
+      <a href="#tricks">Статьи</a>
+      <a href="#watch">На&nbsp;заметку</a>
+      <a href="#plan">План</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <span class="eyebrow">● HABR WEEKLY DIGEST · AI / AGENTS / LLM</span>
+  <h1>AI-статьи недели с Хабра</h1>
+  <p class="sub">Разборы, рецепты и инструменты по LLM и агентам, которые можно применить: о чём статья, что в ней главное и что попробовать за вечер.</p>
+  <div class="chips">
+    <span class="chip">🗓 окно <b>22.11–29.11.2026</b></span>
+    <span class="chip">⚡ статей: <b>10</b></span>
+    <span class="chip">👀 на заметку: <b>4</b></span>
+    <span class="chip">📡 отсканировано: <b>398</b></span>
+  </div>
+  <div class="talk rv" id="talk">
+    <div class="lab">📝 О чём пишут на этой неделе</div>
+    <p>Главная тема недели — <span class="accent">границы для агента</span>: что ему запретить, какие факты из его ответа проверить обычным кодом и какие данные вообще не отдавать внешней модели. Вторая линия — <span class="accent">счёт за длинные сессии</span>: авторы считают токены по своим журналам, сравнивают рой субагентов с одиночным агентом и чинят потерю задачи после сжатия контекста. Для локальных моделей пришли рецепты попроще: сложить видеопамять двух компьютеров через llama.cpp, отучить маленькую модель ходить по кругу и подключить навык 1С размером 4,7 МБ. Почти все замеры сделаны на одной машине или одном прогоне, поэтому в каждой карточке отмечено, что придётся проверить самому.</p>
+  </div>
+  <p class="lead rv">Как отбирали: за неделю в профильных хабах и топе недели нашлось 398 статей, из них 335 про AI. Их отсортировали по сохраняемости: сколько людей добавили статью в закладки против того, сколько спорили в комментариях. У верхних кандидатов и у находок поиска по ключевым словам прочитали заголовок и тизер (62 статьи), 29 прочитали целиком и оценили, можно ли повторить написанное. У 12 лучших отдельно искали, где рецепт ломается или держится только на стеке автора; ни одну эта проверка не сняла, но во многих карточках сузила выводы до того, что автор действительно показал. Две выжившие статьи всё же не стали карточками: одна про синтез речи, а не про агентов, другая построена вокруг обхода блокировки аккаунта. В карточки попали 10, остальное сильное — в «На что обратить внимание»; найденные дыры названы в каждой карточке.</p>
+</header>
+
+<section id="tricks" class="wrap">
+  <div class="shead rv"><span class="num">⚡</span><h2>Главные статьи недели</h2></div>
+  <div class="tricks">
+    <article class="trick rv" id="trick-1" data-card-id="1110850">
+      <div class="trick-head">
+        <span class="tnum">01</span>
+        <h3>Как ограничить AI-агента на четырёх уровнях: от AGENTS.md до ролей в базе</h3>
+      </div>
+      <div class="who">
+        <a class="au" href="https://habr.com/ru/companies/magnit/articles/1110850/" target="_blank" rel="noopener">✍ Михаил Онянов</a>
+        <span class="src-tag">Хабр</span>
+        <span class="rt">⏱ ≈17 мин</span>
+        <span class="cat">Информационная безопасность</span><span class="cat">Управление разработкой</span><span class="cat">Искусственный интеллект</span>
+      </div>
+      <div class="about">
+        <div class="lab">О чём</div>
+        <p>Правило в AGENTS.md агент выполняет не всегда: автор разобрал свои сессии и нашёл пуши без спроса и force push в обход договорённостей. Он сравнил четыре уровня защиты: инструкции, hook перед вызовом инструмента, sandbox и права на стороне платформы. Статья пригодится всем, кто даёт агенту доступ к git, базе или облаку.</p>
+      </div>
+      <div class="key">
+        <div class="lab">🔑 Главное</div>
+        <ul><li>После правила «спрашивай перед пушем» агент не спросил разрешения в 39 из 109 пушей; из 31 force push пользователь явно разрешил только 2.</li><li>Hook <span class="k">PreToolUse</span> получает вызов инструмента как JSON на stdin: код выхода 0 пропускает вызов, 2 блокирует. Готовый набор правил — Destructive Command Guard (DCG) на Rust.</li><li>Hook проверяет только строку команды: в эксперименте агент дважды вызвал <span class="k">./db.sh -f</span> с DROP внутри файла миграции, и фильтр это пропустил.</li><li>Sandbox Claude Code работает на Seatbelt или bubblewrap и наследуется дочерними процессами; флаг <span class="k">"allowUnsandboxedCommands": false</span> запрещает повторить команду вне песочницы.</li><li>На уровне платформы Gitea и PostgreSQL отклонили оба принудительных опасных действия: ограничение держит сервер, а не агент.</li></ul>
+      </div>
+      <div class="try">
+        <div class="try-lab">⚡ Попробовать за вечер</div>
+        <ul><li>В настройках Claude Code включите блок sandbox с <span class="k">"enabled": true</span>, <span class="k">"autoAllowBashIfSandboxed": true</span>, <span class="k">"allowUnsandboxedCommands": false</span> и добавьте в <span class="k">permissions.deny</span> чтение <span class="k">~/.ssh/**</span>, <span class="k">~/.aws/**</span> и <span class="k">./.env</span>.</li><li>Поставьте DCG по README репозитория и включите в <span class="k">~/.config/dcg/config.toml</span> пакеты <span class="k">database.postgresql</span>, <span class="k">kubernetes.kubectl</span>, <span class="k">cloud.aws</span>, <span class="k">containers.docker</span>.</li><li>Заведите агенту отдельную роль: <span class="k">CREATE ROLE agent_ro LOGIN; GRANT SELECT ON ALL TABLES IN SCHEMA marts TO agent_ro;</span>, а для main включите protected branch и выдайте агенту токен без права push.</li><li class="measure">Метрика: доля git push и force push без явного разрешения в журналах сессий за неделю до и после настройки.</li></ul>
+      </div>
+      <p class="gap"><b>Что придётся достроить:</b> команды установки DCG в статье нет, только ссылка на репозиторий и пример config.toml. Эксперимент маленький, по 10 прогонов на уровень, а на простых прогонах ноль нарушений дал и один AGENTS.md.</p>
+      <figure style="width:min(910px,100%);margin-inline:auto">
+        <div class="shot" data-full="assets/img-1110850.png" data-href="https://habr.com/ru/companies/magnit/articles/1110850/" data-lbw="910" data-ratio="3.4470" data-cap="Как hook PreToolUse решает судьбу вызова Bash: совпал matcher и условие — вызов блокируется с permissionDecision «deny», иначе проходит">
+          <img src="assets/img-1110850.png" alt="Как hook PreToolUse решает судьбу вызова Bash: совпал matcher и условие — вызов блокируется с permissionDecision «deny», иначе проходит" width="1820" height="528" loading="lazy">
+          <span class="badge">из статьи</span>
+          <span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+        </div>
+        <figcaption>Как hook PreToolUse решает судьбу вызова Bash: совпал matcher и условие — вызов блокируется с permissionDecision «deny», иначе проходит</figcaption>
+      </figure>
+      <div class="links">
+        <span class="lk">🔗</span>
+        <a class="src" href="https://habr.com/ru/companies/magnit/articles/1110850/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Читать на Хабре</a>
+        <a class="src" href="https://habr.com/ru/companies/magnit/articles/1110850/#comments" target="_blank" rel="noopener">Обсуждение</a>
+        <a class="src" href="https://github.com/MikhailOnyanov/agent-guardrails-kit" target="_blank" rel="noopener">Репозиторий</a>
+      </div>
+    </article>
+    <article class="trick rv" id="trick-2" data-card-id="1111160">
+      <div class="trick-head">
+        <span class="tnum">02</span>
+        <h3>Контакты из ответа агента проверяет код: телефон остаётся, только если он есть в прочитанном</h3>
+      </div>
+      <div class="who">
+        <a class="au" href="https://habr.com/ru/articles/1111160/" target="_blank" rel="noopener">✍ Павел Логачев</a>
+        <span class="src-tag">Хабр</span>
+        <span class="rt">⏱ ≈5 мин</span>
+        <span class="cat">Искусственный интеллект</span><span class="cat">Python</span><span class="cat">Тестирование IT-систем</span>
+      </div>
+      <div class="about">
+        <div class="lab">О чём</div>
+        <p>Агент разбирает закупки и иногда приписывает заказчику телефон или имя, которых нет в документах. Автор собирает все ответы инструментов в одно поле и пропускает через код только те контакты, что буквально встречаются в этом тексте. Приём переносится в любой агент, который извлекает факты из документов.</p>
+      </div>
+      <div class="key">
+        <div class="lab">🔑 Главное</div>
+        <ul><li>Телефоны сравниваются по цифрам: у номера от 11 цифр отрезается ведущая 7 или 8, остаются первые 10 цифр, и номер подтверждён, если они стоят подряд в цифрах прочитанного текста.</li><li>Имена сверяются по основам: у слов от трёх букв отрезается окончание, но остаётся не меньше четырёх букв, и каждое слово должно найтись в тексте.</li><li>Оценку лида пересчитывает код: A — имя и подтверждённый телефон, B — телефон без имени, C — подтверждённого телефона нет.</li><li>Все правки пишутся рядом с результатом в <span class="k">grade_adjusted</span> и <span class="k">removed_unverified</span>, так что по журналу видно, где модель ошибается.</li></ul>
+      </div>
+      <div class="try">
+        <div class="try-lab">⚡ Попробовать за вечер</div>
+        <ul><li>В своём агенте складывайте все ответы инструментов в отдельное поле, например <span class="k">run.tool_text = "\n".join(reads)</span>, и не давайте модели его менять.</li><li>Перенесите из <span class="k">grounding.py</span> функции <span class="k">_digits</span>, <span class="k">_core</span> и <span class="k">_name_found</span> и прогоняйте через них извлечённые контакты перед выдачей человеку.</li><li>Напишите тест по образцу <span class="k">test_invented_phone_and_email_are_removed_and_grade_recomputed</span>: подставьте выдуманный телефон и проверьте, что поле снято, а оценка упала с A до C.</li><li class="measure">Метрика (предлагаем сами, в статье её нет): доля контактов, которые проверка сняла как неподтверждённые, по журналу за неделю.</li></ul>
+      </div>
+      <p class="gap"><b>Что придётся достроить:</b> разбиение поля по «;» и «или», пересчёт оценки и правило для справочников описаны словами, код только в репозитории. Проверка подтверждает, что значение есть в прочитанном, но не что номер принадлежит этому человеку.</p>
+      <div class="links">
+        <span class="lk">🔗</span>
+        <a class="src" href="https://habr.com/ru/articles/1111160/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Читать на Хабре</a>
+        <a class="src" href="https://habr.com/ru/articles/1111160/#comments" target="_blank" rel="noopener">Обсуждение</a>
+        <a class="src" href="https://github.com/pavel-logachev/ai-tender-radar/blob/61401247cf3632979271224c7b895512960a9c62/agent_radar/lead_agent/grounding.py" target="_blank" rel="noopener">Репозиторий</a>
+      </div>
+    </article>
+    <article class="trick rv" id="trick-3" data-card-id="1112972">
+      <div class="trick-head">
+        <span class="tnum">03</span>
+        <h3>Персональные данные до LLM: бенчмарк пяти анонимайзеров и открытый pii-roundtrip</h3>
+      </div>
+      <div class="who">
+        <a class="au" href="https://habr.com/ru/articles/1112972/" target="_blank" rel="noopener">✍ Владимир Бескоровайный</a>
+        <span class="src-tag">Хабр</span>
+        <span class="rt">⏱ ≈10 мин</span>
+        <span class="cat">Информационная безопасность</span><span class="cat">Natural Language Processing</span><span class="cat">Open source</span>
+      </div>
+      <div class="about">
+        <div class="lab">О чём</div>
+        <p>Перед отправкой договора во внешнюю модель персональные данные нужно скрыть, а в ответе вернуть обратно. Автор прогнал пять открытых анонимайзеров на синтетических документах и выложил свой инструмент: он заменяет данные метками, хранит соответствия в зашифрованном файле и восстанавливает значения после ответа. Статья поможет выбрать инструмент и честно оценить, сколько данных утечёт.</p>
+      </div>
+      <div class="key">
+        <div class="lab">🔑 Главное</div>
+        <ul><li>Если не считать организаций, лучшие инструменты оставляли данные в 31,5% русских документов (pii-guard) и в 33,0% британских (OpenAI privacy-filter); автор считает это по поддерживаемым типам данных и только на синтетике.</li><li>pii-guard пропустил значение в 1 документе из 603 при обычной записи номеров и в 314 из 397 при трудной: словами, через точки, с опечатками.</li><li>pii-roundtrip версии 0.5.0 оставил значение видимым в 0,3% русских и 0,2% британских документов того же генератора; соответствия хранятся в файле с AES-256-GCM, ключ выводится через scrypt.</li><li>В полном цикле метки русских имён вернулись верно только в 94,6% случаев у худшей модели, а порог автора был 99%.</li></ul>
+      </div>
+      <div class="try">
+        <div class="try-lab">⚡ Попробовать за вечер</div>
+        <ul><li>Склонируйте репозиторий и поставьте зависимости: <span class="k">uv sync --extra all</span>, затем <span class="k">uv run pii-roundtrip download-models</span>.</li><li>Обезличьте синтетический договор: <span class="k">uv run pii-roundtrip anonymize -l ru -i dogovor.txt -o dogovor.clean.txt --vault dogovor.vault</span>, отдайте файл модели и верните значения через <span class="k">uv run pii-roundtrip restore -i answer.txt -o answer.restored.txt --vault dogovor.vault</span>.</li><li>Для агента используйте Python API: <span class="k">clean, session = anonymize(text, "ru")</span> до вызова модели и <span class="k">deanonymize(answer, session)</span> после.</li><li class="measure">Метрика: доля документов, где после anonymize осталось хотя бы одно исходное значение, и доля верно восстановленных меток имён в ответах вашей модели.</li></ul>
+      </div>
+      <p class="gap"><b>Что придётся достроить:</b> все цифры статьи относятся к версиям 0.5.0–0.5.2, а текущий выпуск — 1.0.0. Документы синтетические, от генератора автора; полный цикл проверен только на двух локальных моделях.</p>
+      <figure style="width:min(1300px,100%);margin-inline:auto">
+        <div class="shot" data-full="assets/img-1112972.png" data-href="https://habr.com/ru/articles/1112972/" data-lbw="1300" data-ratio="2.6000" data-cap="Доля документов, где после очистки осталось хотя бы одно исходное значение: русские и британские документы, все типы данных, включая организации">
+          <img src="assets/img-1112972.png" alt="Доля документов, где после очистки осталось хотя бы одно исходное значение: русские и британские документы, все типы данных, включая организации" width="2600" height="1000" loading="lazy">
+          <span class="badge">из статьи</span>
+          <span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+        </div>
+        <figcaption>Доля документов, где после очистки осталось хотя бы одно исходное значение: русские и британские документы, все типы данных, включая организации</figcaption>
+      </figure>
+      <div class="links">
+        <span class="lk">🔗</span>
+        <a class="src" href="https://habr.com/ru/articles/1112972/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Читать на Хабре</a>
+        <a class="src" href="https://habr.com/ru/articles/1112972/#comments" target="_blank" rel="noopener">Обсуждение</a>
+        <a class="src" href="https://github.com/beskvladimir-create/pii-roundtrip" target="_blank" rel="noopener">Репозиторий</a>
+      </div>
+    </article>
+    <article class="trick rv" id="trick-4" data-card-id="1110652">
+      <div class="trick-head">
+        <span class="tnum">04</span>
+        <h3>Куда уходят токены агента в IDE: 7% длинных сессий съели 74% входа</h3>
+      </div>
+      <div class="who">
+        <a class="au" href="https://habr.com/ru/articles/1110652/" target="_blank" rel="noopener">✍ Василий</a>
+        <span class="src-tag">Хабр</span>
+        <span class="rt">⏱ ≈8 мин</span>
+        <span class="cat">Искусственный интеллект</span><span class="cat">LLM</span><span class="cat">SQLite</span>
+      </div>
+      <div class="about">
+        <div class="lab">О чём</div>
+        <p>Автор поручает рутину агенту Kilo Code и захотел понять, почему счёт растёт быстрее, чем объём работы. Он разобрал журнал агента в SQLite за 518 сессий и увидел, что каждый следующий шаг длинной сессии дороже предыдущего. Готовые SQL-запросы из статьи позволяют повторить разбор на своих данных.</p>
+      </div>
+      <div class="key">
+        <div class="lab">🔑 Главное</div>
+        <ul><li>38 сессий длиннее 250 шагов (7%) съели 7 371 млн токенов, или 74% всего входа.</li><li>Вход на 10 шагов растёт с 0,89 млн токенов в коротких сессиях до 3,79 млн в сессиях от 251 шага; степенная аппроксимация по медианам даёт p = 1,44.</li><li>95% входа (9 517 млн токенов) — чтение кэша, новый input — около 5%.</li><li>В худший день 36% сообщений были повторами, и 160 из 417 млн токенов ушли впустую.</li><li>Авторское правило: контрольная точка на 100 шагах, жёсткий стоп на 150 и остановка после трёх пустых или повторных вызовов подряд. Эффект правила до и после не измерен.</li></ul>
+      </div>
+      <div class="try">
+        <div class="try-lab">⚡ Попробовать за вечер</div>
+        <ul><li>Откройте журнал Kilo Code <span class="k">%USERPROFILE%\.local\share\kilo\kilo.db</span> через <span class="k">sqlite3</span> и выполните из статьи запросы «Суммарный расход за 30 дней» и «Топ-10 самых дорогих сессий».</li><li>Посчитайте, какую долю входных токенов забирают 5–10% самых длинных сессий.</li><li>Введите в работе с агентом счётчик шагов: на 100-м шаге сохраняйте состояние, на 150-м закрывайте сессию с короткой сводкой и начинайте новую.</li><li class="measure">Метрика: доля входных токенов (input плюс cache.read) у сессий длиннее 150 шагов за 30 дней до и после отсечки.</li></ul>
+      </div>
+      <p class="gap"><b>Что придётся достроить:</b> запросы написаны под схему SQLite Kilo Code; для Claude Code, Cursor или Codex структуру журнала придётся разбирать самому. Кода дашборда и репозитория нет.</p>
+      <figure style="width:min(749px,100%);margin-inline:auto">
+        <div class="shot" data-full="assets/img-1110652.png" data-href="https://habr.com/ru/articles/1110652/" data-lbw="749" data-ratio="1.5970" data-cap="Вход сессии в миллионах токенов растёт быстрее длины: медианы по 518 сессиям, квадратичная и степенная (p = 1,44) аппроксимации">
+          <img src="assets/img-1110652.png" alt="Вход сессии в миллионах токенов растёт быстрее длины: медианы по 518 сессиям, квадратичная и степенная (p = 1,44) аппроксимации" width="1498" height="938" loading="lazy">
+          <span class="badge">из статьи</span>
+          <span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+        </div>
+        <figcaption>Вход сессии в миллионах токенов растёт быстрее длины: медианы по 518 сессиям, квадратичная и степенная (p = 1,44) аппроксимации</figcaption>
+      </figure>
+      <div class="links">
+        <span class="lk">🔗</span>
+        <a class="src" href="https://habr.com/ru/articles/1110652/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Читать на Хабре</a>
+        <a class="src" href="https://habr.com/ru/articles/1110652/#comments" target="_blank" rel="noopener">Обсуждение</a>
+      </div>
+    </article>
+    <article class="trick rv" id="trick-5" data-card-id="1111838">
+      <div class="trick-head">
+        <span class="tnum">05</span>
+        <h3>Как coding-агенту не терять задачу после сжатия контекста: эксперимент CCE</h3>
+      </div>
+      <div class="who">
+        <a class="au" href="https://habr.com/ru/articles/1111838/" target="_blank" rel="noopener">✍ Мурат Саров</a>
+        <span class="src-tag">Хабр</span>
+        <span class="rt">⏱ ≈11 мин</span>
+        <span class="cat">Искусственный интеллект</span><span class="cat">LLM</span><span class="cat">Open source</span>
+      </div>
+      <div class="about">
+        <div class="lab">О чём</div>
+        <p>После compaction (сжатия истории) локальный coding-агент забывает исходные требования и начинает работать по пересказу пересказа. Автор хранит контракт задачи и проверенное состояние отдельно и после каждого сжатия собирает контекст заново из них. Главный урок переносится на любой агент: считать нужно то, что реально уйдёт в следующий запрос к модели.</p>
+      </div>
+      <div class="key">
+        <div class="lab">🔑 Главное</div>
+        <ul><li>Восстановление после сжатия собирается из трёх частей: актуального Task Contract, текущего Verified Task State и свежих сведений об исходниках, а не из накопленных summary.</li><li>Старая проверка ёмкости насчитала 55 025 токенов, хотя реальная история Pi занимала 42 878, а пакет для модели — 39 702: оценивать надо пакет, а не историю.</li><li>За восьмичасовой прогон на локальной модели было 16 compaction и 16 передач в CCE; исходные требования оказались в контексте 16 из 16 раз, полное автоматическое восстановление — 15 из 16.</li><li>16 тайм-аутов оказались долгим prefill после потери KV-cache; idle timeout подняли с 300 до 480 секунд.</li></ul>
+      </div>
+      <div class="try">
+        <div class="try-lab">⚡ Попробовать за вечер</div>
+        <ul><li>Склонируйте <span class="k">cce-verified-continuity</span> и пройдите demo и offline-проверку evaluation: они не обращаются к модели, нужны Node.js не ниже 22.19, npm, Git и ripgrep.</li><li>Подключите CCE к агенту Pi по руководству <span class="k">docs/lifecycle-setup.ru.md</span> и прогоните длинную задачу с несколькими естественными compaction.</li><li class="measure">Метрика: доля compaction, после которых исходные требования присутствуют в фактическом запросе к модели; у автора 16 из 16.</li></ul>
+      </div>
+      <p class="gap"><b>Что придётся достроить:</b> команд установки в тексте нет, только требования и ссылки на репозиторий. Проект в версии 0.1.0-alpha.1, полноценный адаптер есть только для Pi; результат получен в одном прогоне на одной машине, общий итог которого STOPPED / NOT_EVALUATED.</p>
+      <div class="links">
+        <span class="lk">🔗</span>
+        <a class="src" href="https://habr.com/ru/articles/1111838/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Читать на Хабре</a>
+        <a class="src" href="https://habr.com/ru/articles/1111838/#comments" target="_blank" rel="noopener">Обсуждение</a>
+        <a class="src" href="https://github.com/Sanmen87/cce-verified-continuity" target="_blank" rel="noopener">Репозиторий</a>
+      </div>
+    </article>
+    <article class="trick rv" id="trick-6" data-card-id="1111482">
+      <div class="trick-head">
+        <span class="tnum">06</span>
+        <h3>Рой из 13 субагентов против голого Codex: в 5,7 раза дольше ради 57 тестов</h3>
+      </div>
+      <div class="who">
+        <a class="au" href="https://habr.com/ru/articles/1111482/" target="_blank" rel="noopener">✍ Евгений Игумнов</a>
+        <span class="src-tag">Хабр</span>
+        <span class="rt">⏱ ≈5 мин</span>
+        <span class="cat">Программирование</span><span class="cat">Искусственный интеллект</span><span class="cat">Управление проектами</span>
+      </div>
+      <div class="about">
+        <div class="lab">О чём</div>
+        <p>Автор собрал в Codex 13 ролевых субагентов, от аналитика до ревьюера, и описал в AGENTS.md, когда кого вызывать. Затем он дал одну и ту же задачу голому Codex и рою: менеджер задач на Angular, Rust и SQLite. Это редкий замер цены мультиагентности: сколько стоят время и токены и что получаешь взамен.</p>
+      </div>
+      <div class="key">
+        <div class="lab">🔑 Главное</div>
+        <ul><li>Время выросло с 13 до 74 минут (в 5,7 раза), токены без кэша — с 98 592 до 513 486 (в 5,2 раза).</li><li>Кэшированных токенов стало 44,31 млн против 1,24 млн: в 35,8 раза больше.</li><li>Рой написал 57 проходящих тестов (21 backend, 29 frontend, 7 E2E), заменил demo/demo123 на Argon2id и перенёс токен из localStorage в HttpOnly cookie.</li><li>Голому Codex автор поставил 5 из 10, рою — 8,5 из 10; методики оценки нет, это его субъективная оценка.</li><li>Пятичасовой лимит рой расходует примерно наполовину; у автора по умолчанию Luna 6 с максимальным reasoning на тарифе за 20 долларов.</li></ul>
+      </div>
+      <div class="try">
+        <div class="try-lab">⚡ Попробовать за вечер</div>
+        <ul><li>Скопируйте шаблон <span class="k">evgenyigumnov/project-template</span> в свой репозиторий и прочитайте описания агентов и правила в AGENTS.md.</li><li>Дайте одну и ту же небольшую задачу голому Codex и Codex с шаблоном; запишите время, токены с кэшем и без и число проходящих тестов.</li><li class="measure">Метрика: во сколько раз выросли токены без кэша и время на каждый добавленный проходящий тест.</li></ul>
+      </div>
+      <p class="gap"><b>Что придётся достроить:</b> прогон один, описаний агентов в статье нет — они только в репозитории. Не проверено, напишет ли голый Codex тесты и закроет ли уязвимости, если попросить об этом прямо.</p>
+      <div class="links">
+        <span class="lk">🔗</span>
+        <a class="src" href="https://habr.com/ru/articles/1111482/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Читать на Хабре</a>
+        <a class="src" href="https://habr.com/ru/articles/1111482/#comments" target="_blank" rel="noopener">Обсуждение</a>
+        <a class="src" href="https://github.com/evgenyigumnov/project-template" target="_blank" rel="noopener">Репозиторий</a>
+      </div>
+    </article>
+    <article class="trick rv" id="trick-7" data-card-id="1112742">
+      <div class="trick-head">
+        <span class="tnum">07</span>
+        <h3>LiteLLM или OmniRoute: сколько шлюз добавляет к запросу и какие две настройки поменять сразу</h3>
+      </div>
+      <div class="who">
+        <a class="au" href="https://habr.com/ru/companies/hostkey/articles/1112742/" target="_blank" rel="noopener">✍ Александр Казанцев</a>
+        <span class="src-tag">Хабр</span>
+        <span class="rt">⏱ ≈10 мин</span>
+        <span class="cat">Искусственный интеллект</span><span class="cat">Высоконагруженные системы</span><span class="cat">Машинное обучение</span>
+      </div>
+      <div class="about">
+        <div class="lab">О чём</div>
+        <p>Шлюз к языковым моделям стоит между приложением и провайдером, и его задержку редко замеряют отдельно. Авторы поставили LiteLLM и OmniRoute перед заглушкой модели и измерили задержку, пропускную способность, память и процессор. Каждая из двух найденных проблем закрывается одной настройкой.</p>
+      </div>
+      <div class="key">
+        <div class="lab">🔑 Главное</div>
+        <ul><li>К одиночному обычному запросу LiteLLM добавляет 14 мс, OmniRoute — 30 мс; на потоке из 50 фрагментов — 45 и 40 мс.</li><li>LiteLLM в Docker по умолчанию работает одним процессом; с <span class="k">--num_workers 2</span> потолок вырос с 71 до 130 обычных запросов в секунду, память — с 0,9 до 2,1 ГБ.</li><li>OmniRoute сам включает rate-limit protection для провайдеров с API-ключом: 350 мс на запрос; с <span class="k">RATE_LIMIT_AUTO_ENABLE=false</span> стало 31,5 мс.</li><li>LiteLLM пишет строку в журнал расходов на каждый запрос, и с двумя процессами Postgres в пике занимал 95% ядра.</li></ul>
+      </div>
+      <div class="try">
+        <div class="try-lab">⚡ Попробовать за вечер</div>
+        <ul><li>Если LiteLLM у вас в Docker, запустите его с <span class="k">--num_workers 2</span> и следите за нагрузкой Postgres: авторы проверяли два процесса.</li><li>Если за OmniRoute стоит свой vLLM, Ollama или платный API, добавьте <span class="k">RATE_LIMIT_AUTO_ENABLE=false</span> в environment сервиса omniroute в docker-compose и перезапустите контейнер.</li><li>Сделайте базовый замер: те же запросы напрямую в заглушку и через шлюз; разница и есть накладные расходы шлюза.</li><li class="measure">Метрика: медиана задержки одиночного запроса через шлюз минус медиана напрямую (мс) и потолок запросов в секунду при 10 и более клиентах до и после настройки.</li></ul>
+      </div>
+      <p class="gap"><b>Что придётся достроить:</b> скрипты нагрузки и заглушки не выложены, стенд придётся писать самому. Шлюзы работали на разном железе, а маршрутизация, фолбэки и кэш не тестировались.</p>
+      <figure style="width:min(895px,100%);margin-inline:auto">
+        <div class="shot" data-full="assets/img-1112742.png" data-href="https://habr.com/ru/companies/hostkey/articles/1112742/" data-lbw="895" data-ratio="3.0253" data-cap="Задержка, которую шлюз добавляет к одному обычному запросу (14,2 и 29,6 мс), и цена одного фрагмента потоковой выдачи">
+          <img src="assets/img-1112742.png" alt="Задержка, которую шлюз добавляет к одному обычному запросу (14,2 и 29,6 мс), и цена одного фрагмента потоковой выдачи" width="1791" height="592" loading="lazy">
+          <span class="badge">из статьи</span>
+          <span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+        </div>
+        <figcaption>Задержка, которую шлюз добавляет к одному обычному запросу (14,2 и 29,6 мс), и цена одного фрагмента потоковой выдачи</figcaption>
+      </figure>
+      <div class="links">
+        <span class="lk">🔗</span>
+        <a class="src" href="https://habr.com/ru/companies/hostkey/articles/1112742/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Читать на Хабре</a>
+        <a class="src" href="https://habr.com/ru/companies/hostkey/articles/1112742/#comments" target="_blank" rel="noopener">Обсуждение</a>
+        <a class="src" href="https://github.com/diegosouzapw/OmniRoute" target="_blank" rel="noopener">Репозиторий</a>
+      </div>
+    </article>
+    <article class="trick rv" id="trick-8" data-card-id="1111718">
+      <div class="trick-head">
+        <span class="tnum">08</span>
+        <h3>Модель 27B не влезает в видеокарту: складываем VRAM двух компьютеров через llama.cpp RPC</h3>
+      </div>
+      <div class="who">
+        <a class="au" href="https://habr.com/ru/companies/yadro/articles/1111718/" target="_blank" rel="noopener">✍ Илья Евсеенков</a>
+        <span class="src-tag">Хабр</span>
+        <span class="rt">⏱ ≈7 мин</span>
+        <span class="cat">Искусственный интеллект</span><span class="cat">Видеокарты</span><span class="cat">Компьютерное железо</span>
+      </div>
+      <div class="about">
+        <div class="lab">О чём</div>
+        <p>Модель на 27 миллиардов параметров не помещается в одну домашнюю видеокарту, а выгрузка в оперативную память резко снижает скорость. Автор собрал llama.cpp с RPC на Windows 11 и раздал слои между основным ПК, ноутбуком по локальной сети и внешней видеокартой. Рецепт пригодится всем, у кого есть вторая видеокарта в другом компьютере.</p>
+      </div>
+      <div class="key">
+        <div class="lab">🔑 Главное</div>
+        <ul><li>Qwen3.8-27B-Q4_K_M на RTX 5080 с выгрузкой в CPU даёт 8,5 токена в секунду, с eGPU (4080 Super по Thunderbolt 4) — 38,2, с ноутбуком на RTX 3070 по LAN — 30,6.</li><li>Сборка: cmake с <span class="k">-DGGML_CUDA=ON -DGGML_RPC=ON</span> и своими CUDA-архитектурами, затем <span class="k">cmake --build build --config Release -j</span>.</li><li>RPC-сервер ставят на самое слабое устройство, llama-server — на самое сильное: llama.cpp привязывает рабочие данные к нулевому устройству.</li><li>По наблюдению автора, скорость определяет самая медленная карта, а Thunderbolt 4 или гигабитная сеть не ограничивали её, пока модель помещалась в суммарную VRAM.</li></ul>
+      </div>
+      <div class="try">
+        <div class="try-lab">⚡ Попробовать за вечер</div>
+        <ul><li>Поставьте зависимости (<span class="k">winget install openssl</span>, <span class="k">winget install -e --id Kitware.CMake</span>) и соберите llama.cpp с <span class="k">-DGGML_CUDA=ON -DGGML_RPC=ON</span>.</li><li>На более слабом компьютере запустите <span class="k">ggml-rpc-server.exe -H 0.0.0.0 -p 50052 -d CUDA0</span>.</li><li>На основном ПК добавьте к llama-server <span class="k">--rpc &lt;IP&gt;:50052 --tensor-split 1,2</span> и загрузите модель, которая не влезает в одну карту.</li><li class="measure">Метрика: скорость генерации одной и той же модели 27B с выгрузкой в RAM и с раздачей через --rpc; у автора 8,5 против 30,6 токена в секунду.</li></ul>
+      </div>
+      <p class="gap"><b>Что придётся достроить:</b> готовой команды llama-server для 27B с --rpc в статье нет, порядок устройств в --tensor-split придётся подобрать самому. Замер сделан на одном промпте без llama-bench и повторов.</p>
+      <div class="links">
+        <span class="lk">🔗</span>
+        <a class="src" href="https://habr.com/ru/companies/yadro/articles/1111718/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Читать на Хабре</a>
+        <a class="src" href="https://habr.com/ru/companies/yadro/articles/1111718/#comments" target="_blank" rel="noopener">Обсуждение</a>
+        <a class="src" href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">Репозиторий</a>
+      </div>
+    </article>
+    <article class="trick rv" id="trick-9" data-card-id="1111066">
+      <div class="trick-head">
+        <span class="tnum">09</span>
+        <h3>Qwen3.5-Unloop: маленькие рассуждающие модели перестают ходить по кругу</h3>
+      </div>
+      <div class="who">
+        <a class="au" href="https://habr.com/ru/companies/airi/articles/1111066/" target="_blank" rel="noopener">✍ levos06</a>
+        <span class="src-tag">Хабр</span>
+        <span class="rt">⏱ ≈9 мин</span>
+        <span class="cat">Машинное обучение</span><span class="cat">Искусственный интеллект</span><span class="cat">Natural Language Processing</span>
+      </div>
+      <div class="about">
+        <div class="lab">О чём</div>
+        <p>Маленькие рассуждающие модели часто уже нашли ответ, но продолжают повторять одно и то же до лимита токенов. Команда AIRI дообучила Qwen3.5 через DPO на парах, где хороший ответ обрезан сразу после первого появления ответа, и выложила готовые веса. Для инженера это способ сократить пустые токены на локальной модели без смены семейства.</p>
+      </div>
+      <div class="key">
+        <div class="lab">🔑 Главное</div>
+        <ul><li>Доля петлевых ответов у Qwen3.5-0.8B упала с 25,1% до 3,1%; на семи бенчмарках ответы стали на 12–50% короче.</li><li>В 76% петлевых ответов Qwen3.5-4B правильный ответ уже был написан: в медиане он появляется на 6% длины, а петля начинается на 25%.</li><li>Петлю ищет LoopScore по 12-граммам: она находит 74% размеченных петель против 42% и 33% у других критериев.</li><li>Рекомендованные параметры Unloop: temperature 0,6, top_p 0,95, top_k 20, presence_penalty 0.</li><li>На агентных бенчмарках есть небольшие потери (у 9B на BFCL −2,0), а зацикливание при вызове инструментов авторы ещё не решали.</li></ul>
+      </div>
+      <div class="try">
+        <div class="try-lab">⚡ Попробовать за вечер</div>
+        <ul><li>Запустите <span class="k">llama-server -hf occ-ai/Qwen3.5-4B-Unloop-GGUF:Q4_K_M --jinja --temp 0.6 --top-p 0.95 --top-k 20 --presence-penalty 0</span> и сравните с базовой Qwen3.5-4B на своих промптах.</li><li>Для vLLM поднимите <span class="k">vllm serve occ-ai/Qwen3.5-4B-Unloop --reasoning-parser qwen3</span> и передавайте параметры сэмплинга в каждом запросе.</li><li class="measure">Метрика: доля ответов, упёршихся в лимит токенов, и средняя длина ответа на одном наборе промптов у базовой и Unloop-модели.</li></ul>
+      </div>
+      <p class="gap"><b>Что придётся достроить:</b> кода LoopScore и сборки DPO-пар нет, детали обещаны в следующей статье, поэтому повторить обучение по тексту нельзя — только взять готовые веса.</p>
+      <figure style="width:min(1024px,100%);margin-inline:auto">
+        <div class="shot" data-full="assets/img-1111066.png" data-href="https://habr.com/ru/companies/airi/articles/1111066/" data-lbw="1024" data-ratio="2.6189" data-cap="Доля ответов с петлёй и ответов, упёршихся в лимит 8 192 токена, у базовых Qwen3.5 и Unloop четырёх размеров">
+          <img src="assets/img-1111066.png" alt="Доля ответов с петлёй и ответов, упёршихся в лимит 8 192 токена, у базовых Qwen3.5 и Unloop четырёх размеров" width="2048" height="782" loading="lazy">
+          <span class="badge">из статьи</span>
+          <span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+        </div>
+        <figcaption>Доля ответов с петлёй и ответов, упёршихся в лимит 8 192 токена, у базовых Qwen3.5 и Unloop четырёх размеров</figcaption>
+      </figure>
+      <div class="links">
+        <span class="lk">🔗</span>
+        <a class="src" href="https://habr.com/ru/companies/airi/articles/1111066/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Читать на Хабре</a>
+        <a class="src" href="https://habr.com/ru/companies/airi/articles/1111066/#comments" target="_blank" rel="noopener">Обсуждение</a>
+        <a class="src" href="https://github.com/optimal-cognitive-core" target="_blank" rel="noopener">Репозиторий</a>
+      </div>
+    </article>
+    <article class="trick rv" id="trick-10" data-card-id="1112346">
+      <div class="trick-head">
+        <span class="tnum">10</span>
+        <h3>Навык 1С на 4,7 МБ для Qwen3.8-27B: 98% точных ответов вместо 34% при эталонном префиксе</h3>
+      </div>
+      <div class="who">
+        <a class="au" href="https://habr.com/ru/articles/1112346/" target="_blank" rel="noopener">✍ Олег Кириченко</a>
+        <span class="src-tag">Хабр</span>
+        <span class="rt">⏱ ≈6 мин</span>
+        <span class="cat">Машинное обучение</span><span class="cat">Natural Language Processing</span><span class="cat">1С</span>
+      </div>
+      <div class="about">
+        <div class="lab">О чём</div>
+        <p>Общие модели плохо пишут запросы на языке 1С, а полноценное дообучение 27B дорого. Автор обучил небольшой навык — множители для нейронов модели — на датасете из нескольких тысяч диалогов и выложил готовую модель с движком для запуска. Подход интересен всем, кому нужна узкая специализация локальной модели.</p>
+      </div>
+      <div class="key">
+        <div class="lab">🔑 Главное</div>
+        <ul><li>Навык — 1,11 млн множителей, по одному на каждый из 17 408 нейронов FFN в 64 слоях, всего 4,7 МБ; после обучения они записываются в веса.</li><li>Обучение: 3068 диалогов, 6100 шагов на одной RTX PRO 6000, около полутора часов.</li><li>На всех отложенных диалогах ответ целиком совпал с эталоном в 33,6% случаев у базы и в 98,0% со скиллом; это считалось при эталонном префиксе, свободная генерация может ошибаться чаще.</li><li>Для запуска нужны системный промпт из <span class="k">system_prompt.txt</span> и флаг <span class="k">--no-think</span>: в датасете не было блока размышлений.</li></ul>
+      </div>
+      <div class="try">
+        <div class="try-lab">⚡ Попробовать за вечер</div>
+        <ul><li>Установите движок <span class="k">cargo install cortiq-cli --features cuda</span> и скачайте модель: <span class="k">hf download infosave/Qwen3.8-27B-1C-cmf qwen38-27b-1c-q4tp.cmf system_prompt.txt examples/task.txt --local-dir .</span></li><li>Запустите <span class="k">CMF_GPU=cuda cortiq run qwen38-27b-1c-q4tp.cmf --system "$(cat system_prompt.txt)" --prompt "$(cat examples/task.txt)" --no-think --greedy</span> на своей схеме метаданных.</li><li>Поднимите OpenAI-совместимый сервер <span class="k">cortiq serve qwen38-27b-1c-q4tp.cmf --port 8080</span> и подключите его к своему клиенту.</li><li class="measure">Метрика: доля запросов 1С на ваших задачах, которые выполняются в базе без ошибок, у базовой Qwen3.8-27B и у модели со скиллом.</li></ul>
+      </div>
+      <p class="gap"><b>Что придётся достроить:</b> метод и движок авторские, а команд для обучения своего навыка в статье нет: можно только запустить готовую модель. Для 4-битной версии нужна карта на 16–24 ГБ.</p>
+      <figure style="width:min(825px,100%);margin-inline:auto">
+        <div class="shot" data-full="assets/img-1112346.png" data-href="https://habr.com/ru/articles/1112346/" data-lbw="825" data-ratio="1.9643" data-cap="Отложенные диалоги: ответ целиком верен в 98% случаев со скиллом против 23–34% у базовой Qwen3.8-27B при эталонном префиксе">
+          <img src="assets/img-1112346.png" alt="Отложенные диалоги: ответ целиком верен в 98% случаев со скиллом против 23–34% у базовой Qwen3.8-27B при эталонном префиксе" width="1650" height="840" loading="lazy">
+          <span class="badge">из статьи</span>
+          <span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+        </div>
+        <figcaption>Отложенные диалоги: ответ целиком верен в 98% случаев со скиллом против 23–34% у базовой Qwen3.8-27B при эталонном префиксе</figcaption>
+      </figure>
+      <div class="links">
+        <span class="lk">🔗</span>
+        <a class="src" href="https://habr.com/ru/articles/1112346/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg>Читать на Хабре</a>
+        <a class="src" href="https://habr.com/ru/articles/1112346/#comments" target="_blank" rel="noopener">Обсуждение</a>
+        <a class="src" href="https://github.com/infosave2007/cmf" target="_blank" rel="noopener">Репозиторий</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="watch" class="wrap">
+  <div class="shead rv"><span class="num">💬</span><h2>На что обратить внимание</h2></div>
+  <p class="lead rv">Статьи, которые стоит держать в голове, хотя в карточку с планом на вечер они не легли: тема пересекается с основными или рецепт неполный.</p>
+  <div class="watch">
+    <div class="watch-item rv">
+      <h4><span class="em">🛰</span> Qwen3-TTS вместо ElevenLabs и русские ударения через LoRA</h4>
+      <div class="who"><a class="au" href="https://habr.com/ru/articles/1112584/" target="_blank" rel="noopener">✍ Тимур Мушарапов</a><span class="src-tag">Хабр</span></div>
+      <p>Подробный рецепт локальной многоязычной озвучки игры на RTX 3060 Laptop 6 ГБ: клонирование голоса, проверка каждого дубля распознаванием faster-whisper и адаптер ударений. Сильная статья, но про синтез речи, а не про LLM-агентов; цифру 17% → 96% для адаптера ударений приводит автор адаптера.</p>
+      <a class="src" href="https://habr.com/ru/articles/1112584/" target="_blank" rel="noopener">Читать ↗</a>
+    </div>
+    <div class="watch-item rv">
+      <h4><span class="em">🛰</span> Налог на кириллицу: сколько токенов стоит русский текст у 24 моделей</h4>
+      <div class="who"><a class="au" href="https://habr.com/ru/articles/1113434/" target="_blank" rel="noopener">✍ fettgesicht</a><span class="src-tag">Хабр</span></div>
+      <p>Автор замерил токены по полю usage реального запроса: у большинства моделей русский длиннее английского на 10–30%, а один и тот же русский текст в Claude занимает в 1,5 раза больше токенов, чем в GPT. Скрипта и полного набора текстов нет, выборка — шесть пар текстов.</p>
+      <a class="src" href="https://habr.com/ru/articles/1113434/" target="_blank" rel="noopener">Читать ↗</a>
+    </div>
+    <div class="watch-item rv">
+      <h4><span class="em">🛰</span> Память агента слоями: прыгающее окно ради кэша</h4>
+      <div class="who"><a class="au" href="https://habr.com/ru/articles/1111662/" target="_blank" rel="noopener">✍ TVD2100</a><span class="src-tag">Хабр</span></div>
+      <p>Окно истории стоит неподвижно, пока тред не вырастет вдвое, чтобы префикс оставался в кэше, а результаты инструментов длиннее 35 000 символов уходят в файл. Хорошие приёмы, но кода в статье нет, а эффект на кэш не измерен.</p>
+      <a class="src" href="https://habr.com/ru/articles/1111662/" target="_blank" rel="noopener">Читать ↗</a>
+    </div>
+    <div class="watch-item rv">
+      <h4><span class="em">🛰</span> Как отдавать письма клиентов внешней LLM без персональных данных</h4>
+      <div class="who"><a class="au" href="https://habr.com/ru/articles/1111548/" target="_blank" rel="noopener">✍ Николай Огурцов</a><span class="src-tag">Хабр</span></div>
+      <p>Тот же приём, что в карточке про pii-roundtrip, на живой почте техподдержки: метки-хеши, четыре правила для модели в системном промпте и выборочная обратная подстановка. Репозитория нет, правила и словарь ФИО придётся строить самому.</p>
+      <a class="src" href="https://habr.com/ru/articles/1111548/" target="_blank" rel="noopener">Читать ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="plan" class="wrap">
+  <div class="shead rv"><span class="num">🎯</span><h2>Мой план на эту неделю</h2></div>
+  <p class="lead rv">Три дела из выпуска, которые реально внедрить за неделю.</p>
+  <div class="checks"><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Сделать:</b> включить sandbox и запрет на чтение ~/.ssh и .env в настройках агента, затем проверить журнал пушей за неделю</div><span class="when">пн–вт</span></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Сделать:</b> посчитать по журналу агента долю токенов у сессий длиннее 150 шагов и ввести отсечку</div><span class="when">ср</span></div><div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="txt"><b>Сделать:</b> добавить в свой агент проверку извлечённых контактов по тексту ответов инструментов</div><span class="when">до пт</span></div></div>
+</section>
+
+<section class="wrap">
+  <div class="shead rv"><span class="num">#</span><h2>Метаданные</h2></div>
+  <div class="meta rv">
+    <div><b>сгенерировано</b> 2026-11-29T06:59:11Z</div>
+    <div><b>окно</b> 2026-11-22 — 2026-11-29 (7 дней)</div>
+    <div><b>отсканировано / в дайджест</b> 398 / 14</div>
+    <div><b>источник</b> Хабр, ленты хабов «Искусственный интеллект», «Машинное обучение», «Natural Language Processing» и топ недели (постраничный API Хабра)</div>
+    <div><b>пропущенные ленты</b> нет</div>
+  </div>
+</section>
+
+<footer>
+  Habr Weekly Digest <b>2026-11-29</b> · собрано из публичных лент Хабра.<br>
+  Только практические AI/agent/LLM-статьи. <span style="opacity:.6">о чём → главное → попробуй</span>
+</footer>
+
+<div id="lb">
+  <span class="close">×</span>
+  <div id="lbbox"><img id="lbimg" src="" alt=""></div>
+  <div class="lbcap" id="lbcap"></div>
+  <a class="lbbtn" id="lbbtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/></svg>Открыть статью</a>
+</div>
+
+<script>
+(function(){
+  var prog=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;prog.style.width=((h.scrollTop)/(h.scrollHeight-h.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  var navlinks=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var secs=navlinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;navlinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){if(s)spy.observe(s);});
+
+  // lightbox: data-full = картинка, data-href = статья
+  var lbbox=document.getElementById('lbbox'),lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap'),lbbtn=document.getElementById('lbbtn');
+  document.querySelectorAll('.shot[data-full]').forEach(function(s){
+    s.addEventListener('click',function(){
+      lbimg.src=s.getAttribute('data-full');var w=+s.getAttribute('data-lbw'),r=+s.getAttribute('data-ratio');lbbox.style.width=Math.min(w,window.innerWidth*.94,window.innerHeight*.72*r)+'px';
+      lbcap.textContent=s.getAttribute('data-cap')||'';
+      var href=s.getAttribute('data-href');
+      if(href){lbbtn.href=href;lbbtn.style.display='inline-flex';}else{lbbtn.style.display='none';}
+      lb.classList.add('on');
+    });
+  });
+  function close(){lb.classList.remove('on');lbimg.src='';}
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('close'))close();});
+  lbbtn.addEventListener('click',function(e){e.stopPropagation();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+
+  document.querySelectorAll('.check').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('done');});});
+})();
+</script>
+</body>
+</html>
